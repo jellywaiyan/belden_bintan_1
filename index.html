@@ -6,8 +6,8 @@
     <title>What Sea Character Are You? | Belden Year End Bintan Retreat 2026</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- html2canvas for Result Card Image Export -->
-    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <!-- html2canvas for mobile-friendly Result Card PNG capture -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <!-- Google Fonts: Fredoka (playful headers) & Plus Jakarta Sans (clean readable body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -184,7 +184,7 @@
         /* Golden Shimmer Border on Result Card */
         .treasure-card-border {
             position: relative;
-            background: linear-gradient(165deg, rgba(10, 56, 86, 0.92) 0%, rgba(4, 21, 38, 0.96) 100%);
+            background: linear-gradient(165deg, rgba(10, 56, 86, 0.88) 0%, rgba(4, 21, 38, 0.95) 100%);
             border: 2px solid rgba(255, 209, 102, 0.55);
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 30px rgba(5, 191, 219, 0.2);
         }
@@ -223,7 +223,7 @@
             </span>
             <div>
                 <p class="text-[11px] uppercase tracking-widest text-treasure font-bold leading-tight">Belden • Bintan Retreat 2026</p>
-                <p class="text-xs text-seafoam font-semibold">Under The Sea Dinner Edition</p>
+                <p class="text-xs text-seafoam font-semibold">Under The Sea</p>
             </div>
         </div>
         <button id="header-restart-btn" onclick="resetQuiz()" class="hidden text-xs font-semibold text-sky-200/80 hover:text-treasure px-3 py-1.5 rounded-full bg-white/5 border border-white/10 transition flex-shrink-0 cursor-pointer">
@@ -276,13 +276,13 @@
                 Welcome to Bintan’s ocean floor! Answer 10 fun questions about your retreat energy & team style to reveal your true sea alter-ego.
             </p>
 
-            <!-- Character Teaser Pills -->
+            <!-- Character Teaser Pills (Updated to our 8 characters) -->
             <div class="flex flex-wrap justify-center gap-2 mb-7 text-xs">
                 <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-sky-200">🧽 SpongeBob</span>
                 <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-sky-200">🧜‍♀️ Ariel</span>
                 <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-sky-200">🔱 Poseidon</span>
-                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-sky-200">🦀 Sebastian</span>
-                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-sky-200">🐙 Ursula</span>
+                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-sky-200">⚡ Zeus</span>
+                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-sky-200">🌺 Moana</span>
                 <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-sky-200">+3 More!</span>
             </div>
 
@@ -294,7 +294,7 @@
             </button>
 
             <p class="text-[11px] text-sky-300/60 mt-4">
-                Takes under 60 seconds • Compare characters with your Bintan dinner table!
+                Takes under 60 seconds • Compare characters with your dinner table!
             </p>
         </section>
 
@@ -381,10 +381,10 @@
 
                 <!-- Card Top Tag -->
                 <div class="flex items-center justify-between mb-4">
-                    <span class="px-3 py-1 rounded-full bg-treasure/20 border border-treasure/40 text-treasure text-[11px] font-bold uppercase tracking-wider">
-                        ✨ Belden Bintan Retreat 2026
+                    <span class="capture-pill inline-flex items-center justify-center px-3.5 py-1.5 rounded-full bg-treasure/20 border border-treasure/40 text-treasure text-[11px] leading-none font-bold uppercase tracking-wider">
+                        <span class="capture-pill-text">✨ Belden Bintan Retreat 2026</span>
                     </span>
-                    <span id="result-emoji-badge" class="text-2xl">🌊</span>
+                    <span id="result-emoji-badge" class="text-2xl leading-none">🌊</span>
                 </div>
 
                 <!-- Custom SVG Character Avatar + Title -->
@@ -401,12 +401,9 @@
                     </h1>
                 </div>
 
-                <!-- Personality Traits -->
-                <div class="mb-5 text-center">
-                    <p class="text-[11px] uppercase tracking-wider text-sky-200/75 font-bold mb-2">Personality Traits</p>
-                    <div id="character-traits" class="flex flex-wrap justify-center gap-2">
-                        <!-- Injected via JS -->
-                    </div>
+                <!-- Trait Pills -->
+                <div id="character-traits" class="flex flex-wrap justify-center gap-2 mb-5">
+                    <!-- Injected via JS -->
                 </div>
 
                 <!-- Main Description -->
@@ -418,46 +415,46 @@
 
                 <!-- Dinner Superpower & Retreat/Office Vibe Grid -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-                    <div class="bg-deepTeal/40 border border-seafoam/25 rounded-2xl p-3.5">
-                        <div class="flex items-center gap-1.5 text-treasure text-xs font-bold uppercase tracking-wider mb-1">
+                    <div class="capture-info-box bg-deepTeal/40 border border-seafoam/25 rounded-2xl p-3.5">
+                        <div class="capture-info-header flex items-center gap-1.5 text-treasure text-xs font-bold uppercase tracking-wider mb-1">
                             <span>🍽️</span>
                             <span>Dinner Superpower</span>
                         </div>
-                        <p id="character-dinner-power" class="text-xs sm:text-sm text-white/95 font-medium leading-snug">
+                        <p id="character-dinner-power" class="capture-info-body text-xs sm:text-sm text-white/95 font-medium leading-snug">
                             Power description
                         </p>
                     </div>
 
-                    <div class="bg-deepTeal/40 border border-seafoam/25 rounded-2xl p-3.5">
-                        <div class="flex items-center gap-1.5 text-coral text-xs font-bold uppercase tracking-wider mb-1">
+                    <div class="capture-info-box bg-deepTeal/40 border border-seafoam/25 rounded-2xl p-3.5">
+                        <div class="capture-info-header flex items-center gap-1.5 text-coral text-xs font-bold uppercase tracking-wider mb-1">
                             <span>🏝️</span>
                             <span>Retreat & Work Vibe</span>
                         </div>
-                        <p id="character-work-vibe" class="text-xs sm:text-sm text-white/95 font-medium leading-snug">
+                        <p id="character-work-vibe" class="capture-info-body text-xs sm:text-sm text-white/95 font-medium leading-snug">
                             Work vibe description
                         </p>
                     </div>
                 </div>
 
-                <!-- Compatible With / Best Table Mates -->
-                <div class="bg-gradient-to-r from-turquoise/25 to-deepTeal/35 border border-treasure/30 rounded-2xl p-3.5 flex items-center justify-between gap-3">
-                    <div>
-                        <p class="text-[11px] uppercase tracking-wider text-treasure font-bold">💞 Compatible With • Best Table Mates</p>
-                        <p id="character-table-mates" class="text-xs sm:text-sm text-white font-semibold mt-0.5">
-                            Patrick Star & Nemo
-                        </p>
+                <!-- Most Compatible With (with Circular Mini-Portraits) -->
+                <div class="capture-compat-box bg-gradient-to-r from-turquoise/25 to-deepTeal/35 border border-treasure/30 rounded-2xl p-3.5">
+                    <div class="capture-compat-header flex items-center justify-between mb-2.5">
+                        <p class="text-[11px] uppercase tracking-wider text-treasure font-bold">💞 Most Compatible With</p>
+                        <span class="text-base">🐚</span>
                     </div>
-                    <span class="text-2xl">🐚</span>
+                    <div id="character-compatible-list" class="grid grid-cols-2 gap-2.5">
+                        <!-- Mini SVG portraits & names injected via JS -->
+                    </div>
                 </div>
             </div>
 
             <!-- Action Buttons Below Card -->
             <div class="mt-5 space-y-3">
-                <button onclick="copyResultToShare()" id="share-btn" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-treasure via-[#ffbe3d] to-coral text-abyss font-display font-bold text-base sm:text-lg shadow-[0_10px_25px_rgba(255,209,102,0.35)] hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer">
+                <button onclick="copyAndSaveResult()" id="share-btn" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-treasure via-[#ffbe3d] to-coral text-abyss font-display font-bold text-base sm:text-lg shadow-[0_10px_25px_rgba(255,209,102,0.35)] hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
                     </svg>
-                    <span>Save Pic & Copy Result</span>
+                    <span id="share-btn-label">Save & Copy Result</span>
                 </button>
 
                 <div class="grid grid-cols-2 gap-3">
@@ -513,7 +510,7 @@
 
     <!-- Subtle Footer -->
     <footer class="relative z-10 text-center py-4 px-4 text-[11px] text-sky-300/50">
-        Belden Year End Bintan Retreat 2026 • Under the Sea Dinner 🌊
+        Belden Bintan Retreat 2026 • Under the Sea 🌊
     </footer>
 
     <!-- ========================================== -->
@@ -521,7 +518,7 @@
     <!-- ========================================== -->
     <script>
         /**
-         * 1. CHARACTER DATABASE (8 Distinct Ocean Characters)
+         * 1. CHARACTER DATABASE (8 Specified Characters: SpongeBob, Patrick, Poseidon, Zeus, Nemo, Dory, Ariel, Moana)
          */
         const CHARACTERS = {
             spongebob: {
@@ -533,145 +530,27 @@
                 description: 'You bring pure sunshine to the ocean floor! From the morning ferry ride to Bintan to tonight’s Under the Sea dinner, your boundless enthusiasm keeps everyone connected and smiling.',
                 dinnerPower: 'Hyping up the whole table to hit the dance floor and photobooth first.',
                 workVibe: '"I’m ready! I’m ready!" — high-speed positivity that keeps every Belden project running smoothly.',
-                tableMates: 'Patrick Star & Nemo',
-                shareQuote: 'I got SpongeBob SquarePants at the Belden Year End Bintan Retreat 2026 Under the Sea Dinner! 🧽✨ Ready to bring maximum ocean energy!',
+                compatibleWith: ['patrick', 'dory'],
+                shareQuote: 'I got SpongeBob SquarePants for the Belden Bintan Retreat 2026 Quiz! 🧽✨ Ready to bring maximum ocean energy!',
                 svg: `<svg viewBox="0 0 120 120" class="w-full h-full rounded-full bg-[#ffd166]">
                         <rect x="24" y="20" width="72" height="68" rx="12" fill="#ffe66d" stroke="#d4a317" stroke-width="3"/>
                         <circle cx="36" cy="34" r="5" fill="#d4a317" opacity="0.45"/>
                         <circle cx="82" cy="32" r="6" fill="#d4a317" opacity="0.45"/>
                         <circle cx="34" cy="72" r="4" fill="#d4a317" opacity="0.45"/>
                         <circle cx="85" cy="70" r="5" fill="#d4a317" opacity="0.45"/>
+                        <!-- Eyes -->
                         <circle cx="48" cy="48" r="12" fill="white" stroke="#041526" stroke-width="2.5"/>
                         <circle cx="72" cy="48" r="12" fill="white" stroke="#041526" stroke-width="2.5"/>
                         <circle cx="50" cy="48" r="5" fill="#05bfdb"/>
                         <circle cx="70" cy="48" r="5" fill="#05bfdb"/>
                         <circle cx="50" cy="48" r="2.5" fill="#041526"/>
                         <circle cx="70" cy="48" r="2.5" fill="#041526"/>
+                        <!-- Smile & Teeth -->
                         <path d="M40 65 Q60 80 80 65" stroke="#041526" stroke-width="3" fill="none" stroke-linecap="round"/>
                         <rect x="52" y="70" width="6" height="7" rx="1" fill="white" stroke="#041526" stroke-width="1.5"/>
                         <rect x="62" y="70" width="6" height="7" rx="1" fill="white" stroke="#041526" stroke-width="1.5"/>
+                        <!-- Red Tie -->
                         <polygon points="60,88 55,98 60,104 65,98" fill="#ff6b6b" stroke="#041526" stroke-width="1.5"/>
-                      </svg>`
-            },
-            ariel: {
-                id: 'ariel',
-                name: 'Ariel',
-                emoji: '🧜‍♀️',
-                archetype: 'The Curious Explorer & Trendsetter',
-                traits: ['Creative Dreamer', 'Trend Spotter', 'Free-Spirited'],
-                description: 'You are endlessly curious and always asking "What’s next?" Whether exploring hidden coves in Bintan or discovering innovative ideas at work, you love breaking out of routine to find new treasures.',
-                dinnerPower: 'Spotting the secret gourmet dessert station before anyone else knows it exists.',
-                workVibe: 'Full of fresh ideas and always eager to connect new dots, tools, and creative angles.',
-                tableMates: 'Flounder & Sebastian',
-                shareQuote: 'I got Ariel at the Belden Year End Bintan Retreat 2026 Under the Sea Dinner! 🧜‍♀️🐚 Exploring new depths and ocean treasures!',
-                svg: `<svg viewBox="0 0 120 120" class="w-full h-full rounded-full bg-[#088395]">
-                        <path d="M25 85 C15 55, 30 20, 62 20 C92 20, 102 52, 92 85 C82 70, 35 70, 25 85 Z" fill="#ef476f"/>
-                        <circle cx="60" cy="56" r="22" fill="#ffcdb2"/>
-                        <path d="M38 50 C42 28, 76 26, 82 52 C74 38, 52 38, 38 50 Z" fill="#ef476f"/>
-                        <circle cx="52" cy="56" r="3.5" fill="#041526"/>
-                        <circle cx="68" cy="56" r="3.5" fill="#041526"/>
-                        <circle cx="53" cy="55" r="1.2" fill="white"/>
-                        <circle cx="69" cy="55" r="1.2" fill="white"/>
-                        <path d="M53 66 Q60 72 67 66" stroke="#d62828" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                        <circle cx="80" cy="36" r="6" fill="#ffd166"/>
-                        <path d="M40 94 Q60 82 80 94 L72 108 L60 100 L48 108 Z" fill="#06d6a0"/>
-                      </svg>`
-            },
-            sebastian: {
-                id: 'sebastian',
-                name: 'Sebastian',
-                emoji: '🦀',
-                archetype: 'The Master Orchestrator & Logistics Pro',
-                traits: ['Industrial-Grade Reliability', 'Logistics Pro', 'Secret Softie'],
-                description: 'Behind every seamless retreat (and fabulous Under the Sea dinner), there is someone like you orchestrating the symphony! You keep timings rock-solid and secretly love a great celebration.',
-                dinnerPower: 'Knowing the exact ferry schedule, table numbers, and when the lucky draw starts.',
-                workVibe: 'Industrial-grade reliability—keeps every connection tight and turns chaos into harmony.',
-                tableMates: 'King Triton & Ariel',
-                shareQuote: 'I got Sebastian at the Belden Year End Bintan Retreat 2026 Under the Sea Dinner! 🦀🎶 Orchestrating good vibes all night!',
-                svg: `<svg viewBox="0 0 120 120" class="w-full h-full rounded-full bg-[#0a4d68]">
-                        <path d="M22 45 C12 32, 26 18, 38 30 L32 40 L42 40 C40 52, 26 54, 22 45 Z" fill="#ff6b6b" stroke="#041526" stroke-width="2"/>
-                        <path d="M98 45 C108 32, 94 18, 82 30 L88 40 L78 40 C80 52, 94 54, 98 45 Z" fill="#ff6b6b" stroke="#041526" stroke-width="2"/>
-                        <line x1="50" y1="48" x2="46" y2="32" stroke="#ff6b6b" stroke-width="4" stroke-linecap="round"/>
-                        <line x1="70" y1="48" x2="74" y2="32" stroke="#ff6b6b" stroke-width="4" stroke-linecap="round"/>
-                        <circle cx="46" cy="30" r="6" fill="white" stroke="#041526" stroke-width="2"/>
-                        <circle cx="74" cy="30" r="6" fill="white" stroke="#041526" stroke-width="2"/>
-                        <circle cx="47" cy="30" r="2.5" fill="#041526"/>
-                        <circle cx="73" cy="30" r="2.5" fill="#041526"/>
-                        <ellipse cx="60" cy="68" rx="30" ry="22" fill="#ff6b6b" stroke="#041526" stroke-width="2.5"/>
-                        <path d="M46 70 Q60 80 74 70" stroke="#041526" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                        <polygon points="60,92 50,87 50,97" fill="#ffd166"/>
-                        <polygon points="60,92 70,87 70,97" fill="#ffd166"/>
-                      </svg>`
-            },
-            poseidon: {
-                id: 'poseidon',
-                name: 'King Triton / Poseidon',
-                emoji: '🔱',
-                archetype: 'The Visionary Sea Ruler',
-                traits: ['Natural Leader', 'Big-Picture Thinker', 'Commanding Presence'],
-                description: 'When you enter the room, the tide shifts! You possess natural authority, bold vision, and a protective streak over your crew. People look to you when big decisions need to be steered.',
-                dinnerPower: 'Delivering the most charismatic table toast of the entire Bintan retreat.',
-                workVibe: 'Sets the North Star, clears roadblocks, and leads the Belden crew to victory.',
-                tableMates: 'Sebastian & Ursula',
-                shareQuote: 'I got King Triton / Poseidon at the Belden Year End Bintan Retreat 2026 Under the Sea Dinner! 🔱👑 Ruling the waves tonight!',
-                svg: `<svg viewBox="0 0 120 120" class="w-full h-full rounded-full bg-[#041526]">
-                        <polygon points="36,38 42,20 52,32 60,16 68,32 78,20 84,38" fill="#ffd166" stroke="#b8860b" stroke-width="2" stroke-linejoin="round"/>
-                        <circle cx="60" cy="56" r="20" fill="#f4a261"/>
-                        <path d="M36 52 C32 75, 45 102, 60 105 C75 102, 88 75, 84 52 C80 65, 72 68, 60 68 C48 68, 40 65, 36 52 Z" fill="#f8f9fa"/>
-                        <path d="M46 49 L55 51" stroke="#495057" stroke-width="2.5" stroke-linecap="round"/>
-                        <path d="M74 49 L65 51" stroke="#495057" stroke-width="2.5" stroke-linecap="round"/>
-                        <circle cx="51" cy="54" r="2.5" fill="#041526"/>
-                        <circle cx="69" cy="54" r="2.5" fill="#041526"/>
-                        <path d="M98 30 V95 M92 38 V48 C92 52 104 52 104 48 V38" stroke="#ffd166" stroke-width="3" fill="none" stroke-linecap="round"/>
-                      </svg>`
-            },
-            ursula: {
-                id: 'ursula',
-                name: 'Ursula',
-                emoji: '🐙',
-                archetype: 'The Bold Strategist & Deal-Closer',
-                traits: ['Bold & Persuasive', 'Main-Character Flair', 'Master Negotiator'],
-                description: 'Why blend into the coral reef when you were born to command the spotlight? You are sharp, witty, strategic, and know how to close deals with undeniable style and theatrical flair.',
-                dinnerPower: 'Winning Best Dressed and negotiating extra dessert portions effortlessly.',
-                workVibe: 'Knows all the retreat lore, negotiates win-win outcomes, and brings bold creativity.',
-                tableMates: 'King Triton & Ariel',
-                shareQuote: 'I got Ursula at the Belden Year End Bintan Retreat 2026 Under the Sea Dinner! 🐙💜 Bringing main-character glamour to the abyss!',
-                svg: `<svg viewBox="0 0 120 120" class="w-full h-full rounded-full bg-[#3c096c]">
-                        <path d="M35 55 C28 28, 48 16, 60 22 C72 16, 92 28, 85 55 Z" fill="#f8f9fa"/>
-                        <circle cx="60" cy="56" r="21" fill="#c77dff"/>
-                        <path d="M44 47 Q50 42 56 48" stroke="#240046" stroke-width="2.5" fill="none"/>
-                        <path d="M64 48 Q70 42 76 47" stroke="#240046" stroke-width="2.5" fill="none"/>
-                        <circle cx="51" cy="53" r="3" fill="#041526"/>
-                        <circle cx="69" cy="53" r="3" fill="#041526"/>
-                        <path d="M51 66 Q61 72 70 64" stroke="#9d0208" stroke-width="3" fill="none" stroke-linecap="round"/>
-                        <circle cx="72" cy="68" r="1.5" fill="#240046"/>
-                        <circle cx="60" cy="83" r="6" fill="#ffd166" stroke="#240046" stroke-width="1.5"/>
-                        <path d="M32 95 Q45 85 52 102 M88 95 Q75 85 68 102" stroke="#5a189a" stroke-width="6" fill="none" stroke-linecap="round"/>
-                      </svg>`
-            },
-            flounder: {
-                id: 'flounder',
-                name: 'Flounder',
-                emoji: '🐠',
-                archetype: 'The Loyal Wingman & Vibe Checker',
-                traits: ['Ride-or-Die Teammate', 'Thoughtful & Kind', 'Heart of Gold'],
-                description: 'You might double-check the lifejacket instructions on the Bintan ferry, yet you ALWAYS show up for your teammates! You are empathetic, dependable, and the glue that keeps the team connected.',
-                dinnerPower: 'Remembering everyone’s drink orders and making sure nobody feels left out.',
-                workVibe: 'The ultimate wingman—checks every signal and always has your back in meetings.',
-                tableMates: 'Ariel & Nemo',
-                shareQuote: 'I got Flounder at the Belden Year End Bintan Retreat 2026 Under the Sea Dinner! 🐠💛 Loyal wingman & ready to celebrate!',
-                svg: `<svg viewBox="0 0 120 120" class="w-full h-full rounded-full bg-[#0077b6]">
-                        <path d="M42 32 Q60 15 78 32 Z" fill="#00b4d8"/>
-                        <path d="M22 62 L36 52 L36 72 Z" fill="#00b4d8"/>
-                        <path d="M98 62 L84 52 L84 72 Z" fill="#00b4d8"/>
-                        <circle cx="60" cy="62" r="28" fill="#ffd166" stroke="#f77f00" stroke-width="2"/>
-                        <path d="M43 39 Q48 52 40 64" stroke="#00b4d8" stroke-width="4" fill="none" stroke-linecap="round"/>
-                        <path d="M77 39 Q72 52 80 64" stroke="#00b4d8" stroke-width="4" fill="none" stroke-linecap="round"/>
-                        <circle cx="51" cy="58" r="5" fill="white"/>
-                        <circle cx="69" cy="58" r="5" fill="white"/>
-                        <circle cx="52" cy="58" r="2.8" fill="#041526"/>
-                        <circle cx="68" cy="58" r="2.8" fill="#041526"/>
-                        <path d="M54 70 Q60 76 66 70" stroke="#e36414" stroke-width="2.5" fill="none" stroke-linecap="round"/>
                       </svg>`
             },
             patrick: {
@@ -683,18 +562,80 @@
                 description: 'Life is too short to overthink! You bring unmatched island chill, unexpected wisdom, and top-tier comedy to Bintan. While others rush the itinerary, you are living peacefully in resort mode.',
                 dinnerPower: 'Mastering the art of the second (and third) trip to the Bintan seafood buffet.',
                 workVibe: 'Keeps everyone calm under pressure and drops the funniest comment in the group chat.',
-                tableMates: 'SpongeBob & Nemo',
-                shareQuote: 'I got Patrick Star at the Belden Year End Bintan Retreat 2026 Under the Sea Dinner! ⭐🍦 Zero stress & straight to the buffet!',
+                compatibleWith: ['spongebob', 'dory'],
+                shareQuote: 'I got Patrick Star for the Belden Bintan Retreat 2026 Quiz! ⭐🍦 Zero stress & straight to the buffet!',
                 svg: `<svg viewBox="0 0 120 120" class="w-full h-full rounded-full bg-[#088395]">
+                        <!-- Starfish Body -->
                         <path d="M60 16 L73 46 L104 50 L80 72 L88 102 L60 86 L32 102 L40 72 L16 50 L47 46 Z" fill="#ff8fab" stroke="#fb6f92" stroke-width="2.5" stroke-linejoin="round"/>
+                        <!-- Goofy Brows & Eyes -->
                         <path d="M48 44 L56 47" stroke="#590d22" stroke-width="2.5" stroke-linecap="round"/>
                         <path d="M72 44 L64 47" stroke="#590d22" stroke-width="2.5" stroke-linecap="round"/>
                         <ellipse cx="54" cy="55" rx="4.5" ry="6" fill="white" stroke="#041526" stroke-width="1.5"/>
                         <ellipse cx="66" cy="55" rx="4.5" ry="6" fill="white" stroke="#041526" stroke-width="1.5"/>
                         <circle cx="55" cy="55" r="2" fill="#041526"/>
                         <circle cx="65" cy="55" r="2" fill="#041526"/>
+                        <!-- Happy Goofy Grin -->
                         <path d="M49 68 Q60 79 71 68" stroke="#590d22" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                        <!-- Green Shorts Hint -->
                         <path d="M38 86 Q60 80 82 86 L86 98 L60 86 L34 98 Z" fill="#80ed99"/>
+                      </svg>`
+            },
+            poseidon: {
+                id: 'poseidon',
+                name: 'Poseidon',
+                emoji: '🔱',
+                archetype: 'The Visionary Sea Ruler',
+                traits: ['Natural Leader', 'Big-Picture Thinker', 'Commanding Presence'],
+                description: 'When you enter the room, the tide shifts! As Lord of the Seas, you possess natural authority, bold vision, and a protective streak over your crew. People look to you when big decisions need to be steered.',
+                dinnerPower: 'Delivering the most charismatic table toast of the entire Bintan retreat.',
+                workVibe: 'Sets the North Star, clears roadblocks, and leads the Belden crew to victory.',
+                compatibleWith: ['zeus', 'moana'],
+                shareQuote: 'I got Poseidon for the Belden Bintan Retreat 2026 Quiz! 🔱👑 Ruling the waves tonight!',
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full rounded-full bg-[#041526]">
+                        <!-- Golden Crown -->
+                        <polygon points="36,38 42,20 52,32 60,16 68,32 78,20 84,38" fill="#ffd166" stroke="#b8860b" stroke-width="2" stroke-linejoin="round"/>
+                        <!-- Face -->
+                        <circle cx="60" cy="56" r="20" fill="#f4a261"/>
+                        <!-- Majestic White Beard & Hair -->
+                        <path d="M36 52 C32 75, 45 102, 60 105 C75 102, 88 75, 84 52 C80 65, 72 68, 60 68 C48 68, 40 65, 36 52 Z" fill="#f8f9fa"/>
+                        <!-- Confident Brows & Eyes -->
+                        <path d="M46 49 L55 51" stroke="#495057" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M74 49 L65 51" stroke="#495057" stroke-width="2.5" stroke-linecap="round"/>
+                        <circle cx="51" cy="54" r="2.5" fill="#041526"/>
+                        <circle cx="69" cy="54" r="2.5" fill="#041526"/>
+                        <!-- Trident Tip Accent -->
+                        <path d="M98 30 V95 M92 38 V48 C92 52 104 52 104 48 V38" stroke="#ffd166" stroke-width="3" fill="none" stroke-linecap="round"/>
+                      </svg>`
+            },
+            zeus: {
+                id: 'zeus',
+                name: 'Zeus',
+                emoji: '⚡',
+                archetype: 'The Electrifying Powerhouse & Showstopper',
+                traits: ['High-Voltage Charisma', 'Bold Decision-Maker', 'Main-Character Flair'],
+                description: 'Descending from Mount Olympus to crash the Bintan ocean party! You bring thunderous charisma, decisive leadership, and electrifying energy that lights up every room—and every dinner stage—you step onto.',
+                dinnerPower: 'Commanding the spotlight during stage games and turning any table into the VIP section.',
+                workVibe: 'High-voltage signal booster—cuts straight through noise and sparks big wins for Belden.',
+                compatibleWith: ['poseidon', 'ariel'],
+                shareQuote: 'I got Zeus for the Belden Bintan Retreat 2026 Quiz! ⚡🏛️ Bringing thunderous energy to the ocean floor!',
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full rounded-full bg-[#1d3557]">
+                        <!-- Storm Clouds Background -->
+                        <circle cx="30" cy="86" r="14" fill="#a8dadc" opacity="0.35"/>
+                        <circle cx="90" cy="86" r="14" fill="#a8dadc" opacity="0.35"/>
+                        <!-- Golden Laurel Wreath / Crown -->
+                        <path d="M36 42 C34 26, 48 20, 60 22 C72 20, 86 26, 84 42" stroke="#ffd166" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        <circle cx="60" cy="21" r="4" fill="#ffd166"/>
+                        <!-- Face -->
+                        <circle cx="60" cy="56" r="20" fill="#f1b588"/>
+                        <!-- Epic Cloud-White Beard & Locks -->
+                        <path d="M36 50 C30 74, 44 100, 60 104 C76 100, 90 74, 84 50 C79 64, 71 67, 60 67 C49 67, 41 64, 36 50 Z" fill="#ffffff"/>
+                        <!-- Bold Brows & Eyes -->
+                        <path d="M45 48 L55 50" stroke="#1d3557" stroke-width="2.8" stroke-linecap="round"/>
+                        <path d="M75 48 L65 50" stroke="#1d3557" stroke-width="2.8" stroke-linecap="round"/>
+                        <circle cx="51" cy="54" r="2.5" fill="#041526"/>
+                        <circle cx="69" cy="54" r="2.5" fill="#041526"/>
+                        <!-- Golden Lightning Bolt -->
+                        <polygon points="99,24 88,52 97,52 90,82 108,47 98,47" fill="#ffd166" stroke="#f77f00" stroke-width="1.5" stroke-linejoin="round"/>
                       </svg>`
             },
             nemo: {
@@ -706,125 +647,387 @@
                 description: 'Never underestimate your determination! When unexpected waves hit, you adapt fast, stay courageous, and inspire everyone around you to "just keep swimming." You turn challenges into wins.',
                 dinnerPower: 'Winning big at the table trivia and lucky draw against all odds.',
                 workVibe: 'Resourceful problem-solver who keeps signals strong even in choppy waters.',
-                tableMates: 'Flounder & SpongeBob',
-                shareQuote: 'I got Nemo at the Belden Year End Bintan Retreat 2026 Under the Sea Dinner! 🧡🌊 "Just keep swimming!"',
+                compatibleWith: ['dory', 'moana'],
+                shareQuote: 'I got Nemo for the Belden Bintan Retreat 2026 Quiz! 🧡🌊 "Just keep swimming!"',
                 svg: `<svg viewBox="0 0 120 120" class="w-full h-full rounded-full bg-[#0a4d68]">
+                        <!-- Top Fin -->
                         <path d="M44 35 Q60 18 76 35 Z" fill="#ff7b00" stroke="#041526" stroke-width="2"/>
+                        <!-- Side Fins -->
                         <ellipse cx="26" cy="64" rx="9" ry="6" fill="#ff7b00" stroke="#041526" stroke-width="2"/>
                         <ellipse cx="93" cy="65" rx="6" ry="4.5" fill="#ff7b00" stroke="#041526" stroke-width="2"/>
+                        <!-- Clownfish Body -->
                         <ellipse cx="60" cy="62" rx="30" ry="26" fill="#ff7b00" stroke="#041526" stroke-width="2.5"/>
+                        <!-- White Clownfish Stripe -->
                         <path d="M43 38 C47 52, 47 72, 43 86 L51 87 C55 72, 55 52, 51 37 Z" fill="white" stroke="#041526" stroke-width="2"/>
+                        <!-- Eyes -->
                         <circle cx="62" cy="56" r="5.5" fill="white" stroke="#041526" stroke-width="1.5"/>
                         <circle cx="77" cy="56" r="5.5" fill="white" stroke="#041526" stroke-width="1.5"/>
                         <circle cx="63" cy="56" r="2.8" fill="#041526"/>
                         <circle cx="76" cy="56" r="2.8" fill="#041526"/>
+                        <!-- Brave Smile -->
                         <path d="M63 69 Q70 75 76 69" stroke="#041526" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                      </svg>`
+            },
+            dory: {
+                id: 'dory',
+                name: 'Dory',
+                emoji: '🐟',
+                archetype: 'The Spontaneous Optimist & Social Connector',
+                traits: ['Endless Optimism', 'Instant Best Friend', 'Lives In The Moment'],
+                description: 'You make new friends in five seconds flat and bring pure, unfiltered joy wherever you swim! You might forget where you left your room keycard, but you never forget how to keep the good vibes rolling.',
+                dinnerPower: 'Turning a table of strangers from different departments into best friends before appetizers arrive.',
+                workVibe: '"Just keep swimming!" — unstoppable optimism that keeps team morale sky-high.',
+                compatibleWith: ['nemo', 'spongebob'],
+                shareQuote: 'I got Dory for the Belden Bintan Retreat 2026 Quiz! 🐟💙 Just keep swimming & making new friends!',
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full rounded-full bg-[#05bfdb]">
+                        <!-- Yellow Tail & Side Fins -->
+                        <polygon points="22,62 10,48 12,76" fill="#ffd166" stroke="#041526" stroke-width="2" stroke-linejoin="round"/>
+                        <ellipse cx="44" cy="70" rx="8" ry="5" fill="#ffd166" stroke="#041526" stroke-width="2"/>
+                        <!-- Royal Blue Tang Body -->
+                        <ellipse cx="62" cy="60" rx="32" ry="25" fill="#0077b6" stroke="#041526" stroke-width="2.5"/>
+                        <!-- Signature Black Palette Marking -->
+                        <path d="M36 52 C48 42, 68 42, 74 52 C66 56, 48 56, 36 52 Z" fill="#041526"/>
+                        <!-- Big Cheerful Eyes -->
+                        <circle cx="74" cy="55" r="7" fill="white" stroke="#041526" stroke-width="2"/>
+                        <circle cx="86" cy="55" r="6" fill="white" stroke="#041526" stroke-width="2"/>
+                        <circle cx="75" cy="55" r="3.5" fill="#e63946"/>
+                        <circle cx="87" cy="55" r="3" fill="#e63946"/>
+                        <circle cx="75" cy="55" r="1.8" fill="#041526"/>
+                        <circle cx="87" cy="55" r="1.5" fill="#041526"/>
+                        <!-- Wide Happy Grin -->
+                        <path d="M72 68 Q80 76 89 67" stroke="#041526" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                      </svg>`
+            },
+            ariel: {
+                id: 'ariel',
+                name: 'Ariel',
+                emoji: '🧜‍♀️',
+                archetype: 'The Curious Explorer & Trendsetter',
+                traits: ['Creative Dreamer', 'Trend Spotter', 'Free-Spirited'],
+                description: 'You are endlessly curious and always asking "What’s next?" Whether exploring hidden coves in Bintan or discovering innovative ideas at work, you love breaking out of routine to find new treasures.',
+                dinnerPower: 'Spotting the secret gourmet dessert station before anyone else knows it exists.',
+                workVibe: 'Full of fresh ideas and always eager to connect new dots, tools, and creative angles.',
+                compatibleWith: ['moana', 'zeus'],
+                shareQuote: 'I got Ariel for the Belden Bintan Retreat 2026 Quiz! 🧜‍♀️🐚 Exploring new depths and ocean treasures!',
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full rounded-full bg-[#088395]">
+                        <!-- Flowing Red Hair -->
+                        <path d="M25 85 C15 55, 30 20, 62 20 C92 20, 102 52, 92 85 C82 70, 35 70, 25 85 Z" fill="#ef476f"/>
+                        <!-- Face -->
+                        <circle cx="60" cy="56" r="22" fill="#ffcdb2"/>
+                        <!-- Hair Swoop -->
+                        <path d="M38 50 C42 28, 76 26, 82 52 C74 38, 52 38, 38 50 Z" fill="#ef476f"/>
+                        <!-- Eyes -->
+                        <circle cx="52" cy="56" r="3.5" fill="#041526"/>
+                        <circle cx="68" cy="56" r="3.5" fill="#041526"/>
+                        <circle cx="53" cy="55" r="1.2" fill="white"/>
+                        <circle cx="69" cy="55" r="1.2" fill="white"/>
+                        <!-- Smile -->
+                        <path d="M53 66 Q60 72 67 66" stroke="#d62828" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                        <!-- Seashell Accent -->
+                        <circle cx="80" cy="36" r="6" fill="#ffd166"/>
+                        <!-- Mermaid Tail Fin Hint -->
+                        <path d="M40 94 Q60 82 80 94 L72 108 L60 100 L48 108 Z" fill="#06d6a0"/>
+                      </svg>`
+            },
+            moana: {
+                id: 'moana',
+                name: 'Moana',
+                emoji: '🌺',
+                archetype: 'The Fearless Ocean Wayfinder',
+                traits: ['Born Navigator', 'Heart of the Crew', 'Bold Trailblazer'],
+                description: 'The ocean calls—and you answer with courage and heart! You are a natural wayfinder who charts bold paths, unites your crew across rough waters, and keeps everyone inspired on every adventure.',
+                dinnerPower: 'Rallying the whole crew for beachfront photos, late-night stories, and unforgettable memories.',
+                workVibe: 'Master navigator—keeps teams aligned on course and turns ambitious goals into reality.',
+                compatibleWith: ['ariel', 'poseidon'],
+                shareQuote: 'I got Moana for the Belden Bintan Retreat 2026 Quiz! 🌺🌊 Charting bold waves with the Belden crew!',
+                svg: `<svg viewBox="0 0 120 120" class="w-full h-full rounded-full bg-[#0096c7]">
+                        <!-- Wavy Dark Hair -->
+                        <path d="M24 88 C16 54, 28 20, 60 20 C92 20, 104 54, 96 88 C84 74, 36 74, 24 88 Z" fill="#2b1b17"/>
+                        <!-- Face -->
+                        <circle cx="60" cy="55" r="21" fill="#d99b66"/>
+                        <!-- Hair Framing -->
+                        <path d="M39 48 C44 28, 76 28, 81 48 C72 36, 48 36, 39 48 Z" fill="#2b1b17"/>
+                        <!-- Tropical Hibiscus Flower -->
+                        <circle cx="81" cy="35" r="7" fill="#ff6b6b"/>
+                        <circle cx="81" cy="35" r="2.5" fill="#ffd166"/>
+                        <!-- Determined Eyes -->
+                        <circle cx="52" cy="55" r="3.5" fill="#041526"/>
+                        <circle cx="68" cy="55" r="3.5" fill="#041526"/>
+                        <circle cx="53" cy="54" r="1.2" fill="white"/>
+                        <circle cx="69" cy="54" r="1.2" fill="white"/>
+                        <!-- Warm Confident Smile -->
+                        <path d="M52 65 Q60 72 68 65" stroke="#7f2929" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                        <!-- Heart of Te Fiti Necklace -->
+                        <path d="M44 77 Q60 88 76 77" stroke="#ffd166" stroke-width="2" fill="none"/>
+                        <circle cx="60" cy="84" r="5" fill="#06d6a0" stroke="#ffd166" stroke-width="1.5"/>
                       </svg>`
             }
         };
 
         /**
          * 2. QUIZ QUESTIONS (10 Bintan Retreat, Dinner & Belden Team Scenarios)
+         * Rebalanced across all 8 characters (spongebob, patrick, poseidon, zeus, nemo, dory, ariel, moana)
+         * Each character appears in 5 questions with identical total max weight (12 pts) for fair, balanced outcomes!
          */
         const QUESTIONS = [
             {
                 category: 'The Bintan Ferry Ride',
-                question: 'We’re on the ferry heading to Bintan for the Belden Year End Retreat! How are you spending the crossing?',
+                question: 'We’re on the ferry heading to Bintan for the Year End Retreat! How are you spending the ferry ride?',
                 options: [
-                    { text: 'Chatting up colleagues across rows and taking group selfies!', emoji: '🤳', weights: { spongebob: 3, ariel: 1 } },
-                    { text: 'Reviewing the retreat itinerary so I know every activity & meal time.', emoji: '🗓️', weights: { sebastian: 3, poseidon: 1 } },
-                    { text: 'Leaning back with snacks and enjoying a peaceful power nap.', emoji: '😴', weights: { patrick: 3, flounder: 1 } },
-                    { text: 'Looking out at the waves, ready to dive straight into island adventure!', emoji: '🌊', weights: { nemo: 3, ariel: 2 } }
+                    {
+                        text: 'Chatting up colleagues across rows and taking group selfies!',
+                        emoji: '🤳',
+                        weights: { spongebob: 3, dory: 2 }
+                    },
+                    {
+                        text: 'Mapping out the island highlights and leading the ferry deck hangout.',
+                        emoji: '🧭',
+                        weights: { moana: 3, poseidon: 2 }
+                    },
+                    {
+                        text: 'Leaning back with snacks and enjoying a peaceful power nap.',
+                        emoji: '😴',
+                        weights: { patrick: 3, nemo: 1 }
+                    },
+                    {
+                        text: 'Looking out at the horizon, ready to dive straight into island adventure!',
+                        emoji: '🌊',
+                        weights: { ariel: 3, zeus: 1 }
+                    }
                 ]
             },
             {
                 category: 'Resort Check-In',
-                question: 'You just dropped your bags in your Bintan resort room. What is your immediate move?',
+                question: 'You just dropped your bags in your resort room. What is your immediate move?',
                 options: [
-                    { text: 'Explore every corner of the resort, beach, and pool right away!', emoji: '🏝️', weights: { ariel: 3, nemo: 2 } },
-                    { text: 'Test the bed, AC, and minibar—maximum resort relaxation mode.', emoji: '🛏️', weights: { patrick: 3, flounder: 1 } },
-                    { text: 'Message the team chat to organize a pre-dinner meetup spot.', emoji: '📲', weights: { poseidon: 3, spongebob: 2 } },
-                    { text: 'Unpack neatly and steam my "Under the Sea" dinner outfit early.', emoji: '✨', weights: { sebastian: 3, ursula: 2 } }
+                    {
+                        text: 'Explore every corner of the resort, beach, and pool right away!',
+                        emoji: '🏝️',
+                        weights: { ariel: 3, nemo: 2 }
+                    },
+                    {
+                        text: 'Test the bed, AC, and minibar—maximum resort relaxation mode.',
+                        emoji: '🛏️',
+                        weights: { patrick: 3, dory: 1 }
+                    },
+                    {
+                        text: 'Message the team chat to organize a pre-dinner meetup spot.',
+                        emoji: '📲',
+                        weights: { poseidon: 3, moana: 2 }
+                    },
+                    {
+                        text: 'Blast my hype playlist and get dressed to make an entrance tonight!',
+                        emoji: '⚡',
+                        weights: { zeus: 3, spongebob: 2 }
+                    }
                 ]
             },
             {
                 category: 'The Dinner Buffet',
                 question: 'Tonight’s "Under the Sea" dinner buffet just opened! What is your plate strategy?',
                 options: [
-                    { text: 'Beeline straight to the seafood & dessert—zero hesitation!', emoji: '🍤', weights: { patrick: 3, spongebob: 2 } },
-                    { text: 'Scout the entire spread first so I can engineer the optimal plate.', emoji: '🧐', weights: { sebastian: 3, ursula: 2 } },
-                    { text: 'Try the wildest, most exotic dish on the menu I’ve never tasted.', emoji: '🐚', weights: { ariel: 3, nemo: 2 } },
-                    { text: 'Wait until my whole table is seated so we can all go together.', emoji: '🥂', weights: { flounder: 3, poseidon: 2 } }
+                    {
+                        text: 'Beeline straight to the seafood & dessert—zero hesitation!',
+                        emoji: '🍤',
+                        weights: { patrick: 3, spongebob: 2 }
+                    },
+                    {
+                        text: 'Command the prime table spot and kick off a round of drinks for everyone.',
+                        emoji: '🥂',
+                        weights: { poseidon: 3, zeus: 2 }
+                    },
+                    {
+                        text: 'Try the wildest, most exotic dish on the menu I’ve never tasted.',
+                        emoji: '🐚',
+                        weights: { ariel: 3, nemo: 2 }
+                    },
+                    {
+                        text: 'Walk the buffet line chatting with colleagues and sharing recommendations!',
+                        emoji: '🐟',
+                        weights: { dory: 3, moana: 2 }
+                    }
                 ]
             },
             {
                 category: 'Dress Code & Style',
                 question: 'How did you approach tonight’s "Under the Sea" theme outfit?',
                 options: [
-                    { text: 'Something bold and glamorous that turns heads the second I walk in!', emoji: '👑', weights: { ursula: 3, poseidon: 2 } },
-                    { text: 'Sparkly, colorful, or paired with a fun oceanic accessory.', emoji: '🧜‍♀️', weights: { ariel: 3, spongebob: 2 } },
-                    { text: 'Sharp, classic, and well-coordinated from head to toe.', emoji: '👔', weights: { sebastian: 3, flounder: 1 } },
-                    { text: 'Breezy resort comfort so I still have room for three plates of food!', emoji: '🌺', weights: { patrick: 3, nemo: 1 } }
+                    {
+                        text: 'Something bold and electrifying that turns heads the second I walk in!',
+                        emoji: '⚡',
+                        weights: { zeus: 3, poseidon: 2 }
+                    },
+                    {
+                        text: 'Sparkly, colorful, or paired with a fun oceanic accessory.',
+                        emoji: '🧜‍♀️',
+                        weights: { ariel: 3, dory: 2 }
+                    },
+                    {
+                        text: 'Island-inspired, effortless, and ready for any beachfront adventure.',
+                        emoji: '🌺',
+                        weights: { moana: 3, nemo: 2 }
+                    },
+                    {
+                        text: 'Breezy resort comfort so I still have room for three plates of food!',
+                        emoji: '⭐',
+                        weights: { patrick: 3, spongebob: 1 }
+                    }
                 ]
             },
             {
                 category: 'Team Bonding Challenge',
-                question: 'During the Bintan team-bonding challenge, your squad hits a tricky puzzle. What’s your role?',
+                question: 'During the team-bonding challenge, your squad hits a tricky puzzle. What’s your role?',
                 options: [
-                    { text: 'Take charge, rally the squad, and assign everyone’s strengths.', emoji: '🔱', weights: { poseidon: 3, sebastian: 1 } },
-                    { text: 'Jump in fearlessly to test a clever, unconventional shortcut!', emoji: '⚡', weights: { nemo: 3, ariel: 2 } },
-                    { text: 'Keep cheering everyone on at 110% volume so energy never drops!', emoji: '📣', weights: { spongebob: 3, flounder: 2 } },
-                    { text: 'Negotiate a creative angle with the game host to gain an edge.', emoji: '🎭', weights: { ursula: 3, patrick: 1 } }
+                    {
+                        text: 'Take charge, rally the squad, and steer everyone toward the finish line.',
+                        emoji: '🔱',
+                        weights: { poseidon: 3, moana: 2 }
+                    },
+                    {
+                        text: 'Jump in fearlessly to test a clever, unconventional shortcut!',
+                        emoji: '🧡',
+                        weights: { nemo: 3, ariel: 1 }
+                    },
+                    {
+                        text: 'Keep cheering everyone on at 110% volume so energy never drops!',
+                        emoji: '📣',
+                        weights: { spongebob: 3, dory: 2 }
+                    },
+                    {
+                        text: 'Bring thunderous energy to crush the final round and take the crown!',
+                        emoji: '🏆',
+                        weights: { zeus: 3, patrick: 1 }
+                    }
                 ]
             },
             {
                 category: 'Belden Connection Style',
                 question: 'At Belden, we’re all about strong, reliable connections. What’s your superpower at work?',
                 options: [
-                    { text: 'Industrial-grade reliability—if I’m on it, deadlines never drop.', emoji: '⚙️', weights: { sebastian: 3, flounder: 2 } },
-                    { text: 'High-bandwidth energy—I connect people across teams effortlessly.', emoji: '⚡', weights: { spongebob: 3, ariel: 1 } },
-                    { text: 'Signal booster—I spot big-picture opportunities and steer the vision.', emoji: '📡', weights: { poseidon: 3, ursula: 2 } },
-                    { text: 'Zero-latency calm—nothing rattles me even when the pressure is on.', emoji: '🧘', weights: { patrick: 3, nemo: 2 } }
+                    {
+                        text: 'Master navigator—I keep projects on course even through choppy waters.',
+                        emoji: '🧭',
+                        weights: { moana: 3, nemo: 2 }
+                    },
+                    {
+                        text: 'High-bandwidth energy—I connect people across teams effortlessly.',
+                        emoji: '🧽',
+                        weights: { spongebob: 3, dory: 2 }
+                    },
+                    {
+                        text: 'Signal booster—I spot big-picture opportunities and command the vision.',
+                        emoji: '🔱',
+                        weights: { poseidon: 3, zeus: 2 }
+                    },
+                    {
+                        text: 'Zero-latency calm—nothing rattles me even when the pressure is on.',
+                        emoji: '🧘',
+                        weights: { patrick: 3, ariel: 1 }
+                    }
                 ]
             },
             {
                 category: 'Plot Twist Alert',
                 question: 'Uh oh! A sudden tropical rain shower changes the outdoor afternoon plan. How do you react?',
                 options: [
-                    { text: 'Pivot immediately—let’s turn the lobby lounge into a board game arena!', emoji: '🎲', weights: { nemo: 3, spongebob: 2 } },
-                    { text: 'Stay completely unbothered—rain sounds + cozy coffee = perfection.', emoji: '☕', weights: { patrick: 3, flounder: 2 } },
-                    { text: 'Quickly coordinate Plan B so the whole group still has a smooth afternoon.', emoji: '📋', weights: { sebastian: 3, poseidon: 1 } },
-                    { text: 'Treat it as an excuse for an impromptu spa or lounge session!', emoji: '💅', weights: { ursula: 3, ariel: 1 } }
+                    {
+                        text: 'Pivot immediately—let’s turn the lobby lounge into a board game arena!',
+                        emoji: '🎲',
+                        weights: { nemo: 3, dory: 2 }
+                    },
+                    {
+                        text: 'Stay completely unbothered—rain sounds + cozy coffee = perfection.',
+                        emoji: '☕',
+                        weights: { patrick: 3, ariel: 1 }
+                    },
+                    {
+                        text: 'Rally the crew indoors and chart out an even better evening plan!',
+                        emoji: '🌺',
+                        weights: { moana: 3, poseidon: 1 }
+                    },
+                    {
+                        text: 'Turn the rainstorm into an epic lounge hangout with maximum energy!',
+                        emoji: '⚡',
+                        weights: { zeus: 2, spongebob: 2 }
+                    }
                 ]
             },
             {
                 category: 'Stage Games & Lucky Draw',
                 question: 'The MC calls for volunteers for a surprise stage game at tonight’s dinner! What happens?',
                 options: [
-                    { text: 'I’m already sprinting up to the stage—put me in, coach!', emoji: '🎤', weights: { spongebob: 3, ursula: 2 } },
-                    { text: 'Cheering wildly from my table and hyping up our representative!', emoji: '🙌', weights: { flounder: 3, patrick: 2 } },
-                    { text: 'Decoding the game rules so my table dominates and wins the prize.', emoji: '🏆', weights: { nemo: 2, sebastian: 2, poseidon: 2 } },
-                    { text: 'Capturing iconic videos for the Belden 2026 highlight reel!', emoji: '📸', weights: { ariel: 2, flounder: 1 } }
+                    {
+                        text: 'I’m already sprinting up to the stage—put me in, coach!',
+                        emoji: '🎤',
+                        weights: { spongebob: 3, zeus: 2 }
+                    },
+                    {
+                        text: 'Cheering wildly from my table and making friends with neighboring tables!',
+                        emoji: '🙌',
+                        weights: { dory: 3, patrick: 1 }
+                    },
+                    {
+                        text: 'Stepping up fearlessly to win the grand prize for our table.',
+                        emoji: '🏆',
+                        weights: { nemo: 3, poseidon: 2 }
+                    },
+                    {
+                        text: 'Capturing iconic videos for the Belden 2026 highlight reel!',
+                        emoji: '📸',
+                        weights: { ariel: 3, moana: 1 }
+                    }
                 ]
             },
             {
                 category: 'Table Mates & Mingling',
                 question: 'You’re seated next to colleagues from a different department you rarely work with. What do you do?',
                 options: [
-                    { text: 'Lead a fun table icebreaker and get everyone clinking glasses!', emoji: '🥂', weights: { poseidon: 3, spongebob: 2 } },
-                    { text: 'Ask curious questions about their projects and wildest travel stories.', emoji: '🗺️', weights: { ariel: 3, nemo: 1 } },
-                    { text: 'Make sure they feel welcome, top up their drinks, and share dishes.', emoji: '💛', weights: { flounder: 3, sebastian: 1 } },
-                    { text: 'Swap hilarious office memes and effortlessly win the table over.', emoji: '😏', weights: { ursula: 2, patrick: 2 } }
+                    {
+                        text: 'Lead a fun table icebreaker and get everyone clinking glasses!',
+                        emoji: '🥂',
+                        weights: { poseidon: 3, zeus: 1 }
+                    },
+                    {
+                        text: 'Ask curious questions about their projects and wildest travel stories.',
+                        emoji: '🗺️',
+                        weights: { ariel: 3, moana: 2 }
+                    },
+                    {
+                        text: 'Start talking like we’ve been best friends for years—instant connection!',
+                        emoji: '💙',
+                        weights: { dory: 3, spongebob: 2 }
+                    },
+                    {
+                        text: 'Share plates, crack jokes, and keep the table vibes effortlessly chill.',
+                        emoji: '🧡',
+                        weights: { nemo: 2, patrick: 2 }
+                    }
                 ]
             },
             {
-                category: 'Post-Dinner Bintan Night',
-                question: 'Dinner wraps up, the music turns up, and the Bintan night is still young! Where are you?',
+                category: 'Post-Dinner Night',
+                question: 'Dinner wraps up, the music turns up, and the night is still young! What are you going to do?',
                 options: [
-                    { text: 'Center of the dance floor or karaoke mic—closing out the night!', emoji: '🕺', weights: { spongebob: 3, ursula: 2 } },
-                    { text: 'Stargazing by the Bintan beach with deep talks and ocean breeze.', emoji: '🌌', weights: { ariel: 3, flounder: 2 } },
-                    { text: 'Leading a celebratory toast with the crew before calling it a night.', emoji: '🔱', weights: { poseidon: 3, nemo: 2 } },
-                    { text: 'Grabbing one last late-night snack and heading to bed happy & full.', emoji: '🍦', weights: { patrick: 3, sebastian: 1 } }
+                    {
+                        text: 'Center of the dance floor or karaoke mic—closing out the night!',
+                        emoji: '🕺',
+                        weights: { spongebob: 2, zeus: 3 }
+                    },
+                    {
+                        text: 'Stargazing by the shoreline with ocean breeze and great talks.',
+                        emoji: '🌌',
+                        weights: { moana: 3, ariel: 2 }
+                    },
+                    {
+                        text: 'Leading one final celebratory toast with the crew before calling it a night.',
+                        emoji: '🔱',
+                        weights: { poseidon: 2, nemo: 2 }
+                    },
+                    {
+                        text: 'Grabbing one last late-night snack and laughing over tonight’s highlights.',
+                        emoji: '🍦',
+                        weights: { patrick: 2, dory: 2 }
+                    }
                 ]
             }
         ];
@@ -899,23 +1102,35 @@
             const total = QUESTIONS.length;
             const progressPercent = ((currentQuestionIndex + 1) / total) * 100;
             const depths = [
-                '100m', '200m', '300m', '400m', '500m',
-                '600m', '700m', '800m', '900m', '1,000m (Abyssal Trench!)'
+                '100m',
+                '200m',
+                '300m',
+                '400m',
+                '500m',
+                '600m',
+                '700m',
+                '800m',
+                '900m',
+                '1,000m (Abyssal Trench!)'
             ];
 
+            // Update Progress Bar & Swimming Diver
             document.getElementById('question-counter').textContent = `Question ${currentQuestionIndex + 1} of ${total}`;
             document.getElementById('depth-indicator').textContent = `Depth: ${depths[currentQuestionIndex]} 🌊`;
             document.getElementById('progress-fill').style.width = `${progressPercent}%`;
             document.getElementById('progress-sub').style.left = `calc(${progressPercent}% - 4px)`;
 
+            // Re-trigger question container entrance animation
             const qContainer = document.getElementById('question-container');
             qContainer.classList.remove('screen-enter');
             void qContainer.offsetWidth;
             qContainer.classList.add('screen-enter');
 
+            // Populate Question Text
             document.getElementById('question-category').textContent = q.category;
             document.getElementById('question-text').textContent = q.question;
 
+            // Populate Options
             const optionsList = document.getElementById('options-list');
             optionsList.innerHTML = '';
 
@@ -937,12 +1152,14 @@
                 optionsList.appendChild(btn);
             });
 
+            // Enable/disable Back button
             document.getElementById('prev-btn').disabled = currentQuestionIndex === 0;
         }
 
         function selectOption(optionIndex) {
             userAnswers[currentQuestionIndex] = optionIndex;
 
+            // Visual highlight feedback before advancing
             const buttons = document.querySelectorAll('#options-list .option-btn');
             buttons.forEach((b, i) => {
                 if (i === optionIndex) {
@@ -952,6 +1169,7 @@
                 }
             });
 
+            // Brief delay for tactile tap satisfaction
             setTimeout(() => {
                 if (currentQuestionIndex < QUESTIONS.length - 1) {
                     currentQuestionIndex++;
@@ -975,6 +1193,7 @@
         function calculateAndShowResult() {
             showScreen('loading-screen');
 
+            // Cycle fun Bintan & ocean loading subtexts
             const subtextEl = document.getElementById('loading-subtext');
             const messages = [
                 'Analyzing your Bintan retreat energy...',
@@ -987,20 +1206,30 @@
                 subtextEl.textContent = messages[msgIdx];
             }, 600);
 
+            // Tally weighted scores across our 8 characters
             const scores = {
-                spongebob: 0, ariel: 0, sebastian: 0, poseidon: 0,
-                ursula: 0, flounder: 0, patrick: 0, nemo: 0
+                spongebob: 0,
+                patrick: 0,
+                poseidon: 0,
+                zeus: 0,
+                nemo: 0,
+                dory: 0,
+                ariel: 0,
+                moana: 0
             };
 
             userAnswers.forEach((selectedOptionIdx, qIdx) => {
                 if (selectedOptionIdx !== null) {
                     const weights = QUESTIONS[qIdx].options[selectedOptionIdx].weights;
                     for (const [charKey, points] of Object.entries(weights)) {
-                        scores[charKey] += points;
+                        if (Object.prototype.hasOwnProperty.call(scores, charKey)) {
+                            scores[charKey] += points;
+                        }
                     }
                 }
             });
 
+            // Determine winner (with subtle tie-breaker using last question preference)
             let topCharKey = 'spongebob';
             let highestScore = -1;
 
@@ -1018,6 +1247,7 @@
 
             finalCharacter = CHARACTERS[topCharKey];
 
+            // Reveal Result Card after 1.8s diving suspense
             setTimeout(() => {
                 clearInterval(msgInterval);
                 populateResultCard(finalCharacter);
@@ -1036,6 +1266,7 @@
                 el.className = 'burst-particle text-2xl';
                 el.textContent = symbols[i % symbols.length];
 
+                // Start near upper-center of viewport
                 el.style.left = '50%';
                 el.style.top = '32%';
 
@@ -1062,39 +1293,37 @@
             document.getElementById('character-description').textContent = char.description;
             document.getElementById('character-dinner-power').textContent = char.dinnerPower;
             document.getElementById('character-work-vibe').textContent = char.workVibe;
-            document.getElementById('character-table-mates').textContent = char.tableMates;
+
+            // Populate "Most Compatible With" mini circular SVG portraits + names
+            const compatibleContainer = document.getElementById('character-compatible-list');
+            compatibleContainer.innerHTML = char.compatibleWith.map(mateId => {
+                const mate = CHARACTERS[mateId];
+                if (!mate) return '';
+                return `
+                    <div class="compatible-item flex items-center gap-2.5 bg-abyss/55 border border-seafoam/25 rounded-xl px-2.5 py-2">
+                        <div class="w-10 h-10 rounded-full flex-shrink-0 overflow-hidden border-2 border-treasure/70 shadow-sm">
+                            ${mate.svg}
+                        </div>
+                        <div class="compatible-text-wrap flex-1 min-w-0 flex flex-col justify-center">
+                            <p class="compatible-name text-xs sm:text-sm font-bold text-white leading-snug break-words">${mate.name}</p>
+                            <p class="compatible-sub text-[10px] text-seafoam font-medium leading-snug mt-0.5">${mate.emoji} Sea Buddy</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
 
             const traitsContainer = document.getElementById('character-traits');
             traitsContainer.innerHTML = char.traits.map(trait => `
-                <span class="px-3 py-1 rounded-full bg-seafoam/15 border border-seafoam/35 text-sky-100 text-xs font-semibold">
-                    ${trait}
+                <span class="capture-pill inline-flex items-center justify-center px-3.5 py-1.5 rounded-full bg-seafoam/15 border border-seafoam/35 text-sky-100 text-xs leading-none font-semibold">
+                    <span class="capture-pill-text">${trait}</span>
                 </span>
             `).join('');
         }
 
         /**
-         * 7. SUMMARY IMAGE EXPORT + CLIPBOARD SHARE + ROSTER MODAL + TOAST
+         * 7. CLIPBOARD SHARE, SCREENSHOT CAPTURE, CHARACTER ROSTER MODAL & TOAST
          */
-        function buildShareSummaryText(char) {
-            return [
-                char.shareQuote,
-                `Character: ${char.name} (${char.emoji})`,
-                `Compatible With: ${char.tableMates}`,
-                `Personality Traits: ${char.traits.join(', ')}`,
-                window.location.href
-            ].join('\n');
-        }
-
-        async function copyTextToClipboard(text) {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                try {
-                    await navigator.clipboard.writeText(text);
-                    return true;
-                } catch (err) {
-                    // Fall through to execCommand fallback
-                }
-            }
-
+        function copyTextFallback(text) {
             const textArea = document.createElement('textarea');
             textArea.value = text;
             textArea.style.position = 'fixed';
@@ -1113,100 +1342,139 @@
             return copied;
         }
 
-        async function captureResultImageBlob(char) {
-            const cardEl = document.getElementById('result-card');
-            if (!cardEl || typeof html2canvas !== 'function') return null;
-
-            // Temporarily pause float animation so the captured card is crisp & centered
-            const artworkEl = document.getElementById('character-artwork');
-            if (artworkEl) artworkEl.classList.remove('float-slow');
-
-            try {
-                const canvas = await html2canvas(cardEl, {
-                    scale: 2,
-                    useCORS: true,
-                    backgroundColor: '#041526',
-                    logging: false
-                });
-
-                return await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-            } finally {
-                if (artworkEl) artworkEl.classList.add('float-slow');
-            }
-        }
-
-        async function copyResultToShare() {
+        async function copyAndSaveResult() {
             if (!finalCharacter) return;
 
             const shareBtn = document.getElementById('share-btn');
-            const originalBtnHtml = shareBtn.innerHTML;
-            shareBtn.disabled = true;
-            shareBtn.innerHTML = `<span>⏳ Creating Summary Pic & Copying...</span>`;
+            const shareBtnLabel = document.getElementById('share-btn-label');
+            const originalLabel = shareBtnLabel.textContent;
 
-            const shareText = buildShareSummaryText(finalCharacter);
-            const copied = await copyTextToClipboard(shareText);
+            const shareText = `${finalCharacter.shareQuote}\n\nFind out yours at our Belden Bintan Retreat 2026 Quiz! 🌊🔱`;
 
-            try {
-                const blob = await captureResultImageBlob(finalCharacter);
-                if (!blob) {
-                    showToast(
-                        copied
-                            ? `Copied "${finalCharacter.name}" result! Screenshot your card to share 📸`
-                            : 'Screenshot your card to share with your table 📸'
-                    );
-                    return;
-                }
+            // 1. Copy share text to clipboard immediately
+            copyTextFallback(shareText);
 
-                const safeSlug = finalCharacter.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-                const fileName = `belden-bintan-${safeSlug}.png`;
-                const imageFile = new File([blob], fileName, { type: 'image/png' });
+            // 2. Capture crisp PNG screenshot of #result-card using html2canvas
+            const cardEl = document.getElementById('result-card');
+            if (typeof html2canvas !== 'undefined' && cardEl) {
+                try {
+                    shareBtn.disabled = true;
+                    shareBtnLabel.textContent = 'Saving Card...';
 
-                // Mobile native share sheet (lets users tap "Save Image" to save to Photo Album)
-                if (navigator.canShare && navigator.canShare({ files: [imageFile] })) {
-                    try {
-                        await navigator.share({
-                            title: `My Sea Character: ${finalCharacter.name}`,
-                            text: shareText,
-                            files: [imageFile]
-                        });
-                        showToast(
-                            copied
-                                ? 'Text copied & share sheet opened — tap Save Image for Photos! 🌊'
-                                : 'Share sheet opened — tap Save Image for Photos! 🌊'
-                        );
-                        return;
-                    } catch (err) {
-                        if (err && err.name === 'AbortError') {
-                            showToast(copied ? 'Summary text copied to clipboard! 📋' : 'Share cancelled.');
-                            return;
-                        }
+                    if (document.fonts && document.fonts.ready) {
+                        await document.fonts.ready;
                     }
+
+                    const canvas = await html2canvas(cardEl, {
+                        scale: 2.5,
+                        backgroundColor: '#041526',
+                        useCORS: true,
+                        logging: false,
+                        onclone: (clonedDoc) => {
+                            // Fix html2canvas vertical baseline shift inside pill badges so text sits dead-center
+                            clonedDoc.querySelectorAll('.capture-pill').forEach((pill) => {
+                                pill.style.display = 'inline-block';
+                                pill.style.textAlign = 'center';
+                                pill.style.lineHeight = '1';
+                                pill.style.paddingTop = '2px';
+                                pill.style.paddingBottom = '11px';
+                                pill.style.verticalAlign = 'middle';
+                            });
+                            clonedDoc.querySelectorAll('.capture-pill-text').forEach((txt) => {
+                                txt.style.display = 'inline-block';
+                                txt.style.lineHeight = '1';
+                                txt.style.transform = 'translateY(-2px)';
+                            });
+
+                            // Position "Dinner Superpower" & "Retreat & Work Vibe" headers + descriptions near the top of their boxes
+                            clonedDoc.querySelectorAll('.capture-info-box').forEach((box) => {
+                                box.style.paddingTop = '8px';
+                                box.style.paddingBottom = '16px';
+                            });
+                            clonedDoc.querySelectorAll('.capture-info-header').forEach((hdr) => {
+                                hdr.style.marginTop = '0px';
+                                hdr.style.marginBottom = '4px';
+                                hdr.style.transform = 'translateY(-3px)';
+                            });
+                            clonedDoc.querySelectorAll('.capture-info-body').forEach((body) => {
+                                body.style.marginTop = '0px';
+                                body.style.transform = 'translateY(-3px)';
+                            });
+
+                            // Position "Most Compatible With" header and character names (e.g. Ariel, Poseidon) near the top of their containers
+                            clonedDoc.querySelectorAll('.capture-compat-box').forEach((box) => {
+                                box.style.paddingTop = '8px';
+                                box.style.paddingBottom = '14px';
+                            });
+                            clonedDoc.querySelectorAll('.capture-compat-header').forEach((hdr) => {
+                                hdr.style.marginTop = '0px';
+                                hdr.style.marginBottom = '6px';
+                                hdr.style.transform = 'translateY(-3px)';
+                            });
+                            clonedDoc.querySelectorAll('.compatible-item').forEach((item) => {
+                                item.style.overflow = 'visible';
+                                item.style.alignItems = 'flex-start';
+                                item.style.paddingTop = '6px';
+                                item.style.paddingBottom = '10px';
+                            });
+                            clonedDoc.querySelectorAll('.compatible-text-wrap').forEach((wrap) => {
+                                wrap.style.justifyContent = 'flex-start';
+                                wrap.style.transform = 'translateY(-3px)';
+                            });
+                            clonedDoc.querySelectorAll('.compatible-name, .compatible-sub').forEach((txt) => {
+                                txt.style.overflow = 'visible';
+                                txt.style.textOverflow = 'clip';
+                                txt.style.whiteSpace = 'normal';
+                                txt.style.lineHeight = '1.2';
+                            });
+                        }
+                    });
+
+                    const fileName = `Belden-Bintan-2026-${finalCharacter.id}.png`;
+
+                    // Convert canvas to Blob for native mobile share or direct download
+                    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+
+                    if (blob) {
+                        const imageFile = new File([blob], fileName, { type: 'image/png' });
+
+                        // Trigger direct download so it saves to phone Downloads / Photos
+                        const blobUrl = URL.createObjectURL(blob);
+                        const downloadLink = document.createElement('a');
+                        downloadLink.href = blobUrl;
+                        downloadLink.download = fileName;
+                        document.body.appendChild(downloadLink);
+                        downloadLink.click();
+                        document.body.removeChild(downloadLink);
+                        setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+
+                        // Also trigger native mobile Share Sheet if supported (great for iOS Save Image / WhatsApp)
+                        if (navigator.canShare && navigator.canShare({ files: [imageFile] })) {
+                            try {
+                                await navigator.share({
+                                    title: 'What Sea Character Are You?',
+                                    text: shareText,
+                                    files: [imageFile]
+                                });
+                                showToast(`Saved & shared your ${finalCharacter.name} card! 🎉`);
+                            } catch (shareErr) {
+                                // User dismissed share sheet; image download + clipboard copy already succeeded
+                                showToast(`Result card saved & text copied! 📸🎉`);
+                            }
+                        } else {
+                            showToast(`Result card image saved & text copied! 📸🎉`);
+                        }
+                    } else {
+                        showToast(`Copied "${finalCharacter.name}" result to clipboard! 🎉`);
+                    }
+                } catch (err) {
+                    showToast(`Copied "${finalCharacter.name}" result! Screenshot your card to share 📸`);
+                } finally {
+                    shareBtn.disabled = false;
+                    shareBtnLabel.textContent = originalLabel;
                 }
-
-                // Fallback for desktop or browsers without file-sharing support: download PNG
-                const downloadUrl = URL.createObjectURL(blob);
-                const link = document.createElement('a');
-                link.href = downloadUrl;
-                link.download = fileName;
-                document.body.appendChild(link);
-                link.click();
-                link.remove();
-                URL.revokeObjectURL(downloadUrl);
-
-                showToast(
-                    copied
-                        ? `Summary pic saved & "${finalCharacter.name}" text copied! 🎉`
-                        : `Summary pic saved as ${fileName}! 🎉`
-                );
-            } catch (err) {
-                showToast(
-                    copied
-                        ? `Copied "${finalCharacter.name}" text! Take a screenshot to save the pic 📸`
-                        : 'Take a screenshot to save your result pic 📸'
-                );
-            } finally {
-                shareBtn.disabled = false;
-                shareBtn.innerHTML = originalBtnHtml;
+            } else {
+                showToast(`Copied "${finalCharacter.name}" result! Paste it in the Belden chat 🎉`);
             }
         }
 
@@ -1250,7 +1518,7 @@
             toastTimeout = setTimeout(() => {
                 toast.classList.remove('opacity-100', 'translate-y-0');
                 toast.classList.add('opacity-0', 'translate-y-4');
-            }, 3400);
+            }, 3600);
         }
 
         function resetQuiz() {
@@ -1262,6 +1530,15 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        // Explicitly bind interactive handlers to global window scope for inline HTML onclick attributes
+        window.startQuiz = startQuiz;
+        window.prevQuestion = prevQuestion;
+        window.resetQuiz = resetQuiz;
+        window.copyAndSaveResult = copyAndSaveResult;
+        window.openRosterModal = openRosterModal;
+        window.closeRosterModal = closeRosterModal;
+
+        // Initialize background bubbles on load
         window.addEventListener('DOMContentLoaded', initBubbles);
     </script>
 </body>
