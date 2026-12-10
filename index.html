@@ -433,38 +433,38 @@
                 </div>
 
                 <!-- Main Description -->
-                <div class="capture-desc-box bg-abyss/60 border border-white/10 rounded-2xl px-4 py-3.5 mb-4">
-                    <p id="character-description" class="capture-desc-text text-sm text-sky-100/90 leading-relaxed">
+                <div class="bg-abyss/60 border border-white/10 rounded-2xl p-4 mb-4">
+                    <p id="character-description" class="text-sm text-sky-100/90 leading-relaxed">
                         Description goes here.
                     </p>
                 </div>
 
                 <!-- Dinner Superpower & Retreat/Office Vibe Grid -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-                    <div class="capture-info-box bg-deepTeal/40 border border-seafoam/25 rounded-2xl p-3.5">
-                        <div class="capture-info-header flex items-center gap-1.5 text-treasure text-xs font-bold uppercase tracking-wider mb-1">
+                    <div class="bg-deepTeal/40 border border-seafoam/25 rounded-2xl p-3.5">
+                        <div class="flex items-center gap-1.5 text-treasure text-xs font-bold uppercase tracking-wider mb-1">
                             <span>🍽️</span>
                             <span>Dinner Superpower</span>
                         </div>
-                        <p id="character-dinner-power" class="capture-info-body text-xs sm:text-sm text-white/95 font-medium leading-snug">
+                        <p id="character-dinner-power" class="text-xs sm:text-sm text-white/95 font-medium leading-snug">
                             Power description
                         </p>
                     </div>
 
-                    <div class="capture-info-box bg-deepTeal/40 border border-seafoam/25 rounded-2xl p-3.5">
-                        <div class="capture-info-header flex items-center gap-1.5 text-coral text-xs font-bold uppercase tracking-wider mb-1">
+                    <div class="bg-deepTeal/40 border border-seafoam/25 rounded-2xl p-3.5">
+                        <div class="flex items-center gap-1.5 text-coral text-xs font-bold uppercase tracking-wider mb-1">
                             <span>🏝️</span>
                             <span>Retreat &amp; Work Vibe</span>
                         </div>
-                        <p id="character-work-vibe" class="capture-info-body text-xs sm:text-sm text-white/95 font-medium leading-snug">
+                        <p id="character-work-vibe" class="text-xs sm:text-sm text-white/95 font-medium leading-snug">
                             Work vibe description
                         </p>
                     </div>
                 </div>
 
                 <!-- Most Compatible With (with Circular Mini-Portraits) -->
-                <div class="capture-compat-box bg-gradient-to-r from-turquoise/25 to-deepTeal/35 border border-treasure/30 rounded-2xl p-3.5">
-                    <div class="capture-compat-header flex items-center justify-between mb-2.5">
+                <div class="bg-gradient-to-r from-turquoise/25 to-deepTeal/35 border border-treasure/30 rounded-2xl p-3.5">
+                    <div class="flex items-center justify-between mb-2.5">
                         <p class="text-[11px] uppercase tracking-wider text-treasure font-bold">💞 Most Compatible With</p>
                         <span class="text-base">🐚</span>
                     </div>
@@ -1202,86 +1202,14 @@
                         await document.fonts.ready;
                     }
 
-                    const isNarrowViewport = window.innerWidth < 640;
-
                     const canvas = await html2canvas(cardEl, {
                         scale: 2.5,
                         backgroundColor: '#041526',
                         useCORS: true,
                         logging: false,
                         onclone: (clonedDoc) => {
-                            clonedDoc.querySelectorAll('.capture-pill').forEach((pill) => {
-                                pill.style.display = 'inline-block';
-                                pill.style.textAlign = 'center';
-                                pill.style.lineHeight = '1';
-                                pill.style.paddingTop = '2px';
-                                pill.style.paddingBottom = '11px';
-                                pill.style.verticalAlign = 'middle';
-                            });
-                            clonedDoc.querySelectorAll('.capture-pill-text').forEach((txt) => {
-                                txt.style.display = 'inline-block';
-                                txt.style.lineHeight = '1';
+                            clonedDoc.querySelectorAll('.capture-pill-text, .compatible-name, .compatible-sub').forEach((txt) => {
                                 txt.style.wordSpacing = '0.25em';
-                                txt.style.transform = 'translateY(-2px)';
-                            });
-
-                            clonedDoc.querySelectorAll('.capture-desc-box').forEach((box) => {
-                                box.style.paddingTop = '10px';
-                                box.style.paddingBottom = '12px';
-                                box.style.paddingLeft = '16px';
-                                box.style.paddingRight = '16px';
-                            });
-                            clonedDoc.querySelectorAll('.capture-desc-text').forEach((desc) => {
-                                desc.style.margin = '0px';
-                                desc.style.padding = '0px';
-                                desc.style.lineHeight = '1.4';
-                                desc.style.transform = 'none';
-                            });
-
-                            clonedDoc.querySelectorAll('.capture-info-box').forEach((box) => {
-                                box.style.paddingTop = '8px';
-                                box.style.paddingBottom = '16px';
-                            });
-                            clonedDoc.querySelectorAll('.capture-info-header').forEach((hdr) => {
-                                hdr.style.marginTop = '0px';
-                                hdr.style.marginBottom = '4px';
-                                hdr.style.transform = 'translateY(-3px)';
-                            });
-                            clonedDoc.querySelectorAll('.capture-info-body').forEach((body) => {
-                                body.style.marginTop = '0px';
-                                body.style.transform = 'translateY(-3px)';
-                            });
-
-                            const compatList = clonedDoc.getElementById('character-compatible-list');
-                            if (compatList && isNarrowViewport) {
-                                compatList.style.gridTemplateColumns = 'minmax(0, 1fr)';
-                            }
-
-                            clonedDoc.querySelectorAll('.capture-compat-box').forEach((box) => {
-                                box.style.paddingTop = '8px';
-                                box.style.paddingBottom = '14px';
-                            });
-                            clonedDoc.querySelectorAll('.capture-compat-header').forEach((hdr) => {
-                                hdr.style.marginTop = '0px';
-                                hdr.style.marginBottom = '6px';
-                                hdr.style.transform = 'translateY(-3px)';
-                            });
-                            clonedDoc.querySelectorAll('.compatible-item').forEach((item) => {
-                                item.style.overflow = 'visible';
-                                item.style.alignItems = 'center';
-                                item.style.paddingTop = '6px';
-                                item.style.paddingBottom = '10px';
-                            });
-                            clonedDoc.querySelectorAll('.compatible-text-wrap').forEach((wrap) => {
-                                wrap.style.justifyContent = 'center';
-                                wrap.style.transform = 'translateY(-2px)';
-                            });
-                            clonedDoc.querySelectorAll('.compatible-name, .compatible-sub').forEach((txt) => {
-                                txt.style.overflow = 'visible';
-                                txt.style.textOverflow = 'clip';
-                                txt.style.whiteSpace = 'nowrap';
-                                txt.style.wordSpacing = '0.25em';
-                                txt.style.lineHeight = '1.2';
                             });
                         }
                     });
