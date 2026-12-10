@@ -1221,6 +1221,7 @@
                             clonedDoc.querySelectorAll('.capture-pill-text').forEach((txt) => {
                                 txt.style.display = 'inline-block';
                                 txt.style.lineHeight = '1';
+                                txt.style.wordSpacing = '0.25em';
                                 txt.style.transform = 'translateY(-2px)';
                             });
 
@@ -1265,7 +1266,8 @@
                             clonedDoc.querySelectorAll('.compatible-name, .compatible-sub').forEach((txt) => {
                                 txt.style.overflow = 'visible';
                                 txt.style.textOverflow = 'clip';
-                                txt.style.whiteSpace = 'normal';
+                                txt.style.whiteSpace = 'nowrap';
+                                txt.style.wordSpacing = '0.25em';
                                 txt.style.lineHeight = '1.2';
                             });
                         }
