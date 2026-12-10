@@ -433,8 +433,8 @@
                 </div>
 
                 <!-- Main Description -->
-                <div class="bg-abyss/60 border border-white/10 rounded-2xl p-4 mb-4">
-                    <p id="character-description" class="text-sm text-sky-100/90 leading-relaxed">
+                <div class="capture-desc-box bg-abyss/60 border border-white/10 rounded-2xl px-4 py-3.5 mb-4">
+                    <p id="character-description" class="capture-desc-text text-sm text-sky-100/90 leading-relaxed">
                         Description goes here.
                     </p>
                 </div>
@@ -1223,6 +1223,19 @@
                                 txt.style.lineHeight = '1';
                                 txt.style.wordSpacing = '0.25em';
                                 txt.style.transform = 'translateY(-2px)';
+                            });
+
+                            clonedDoc.querySelectorAll('.capture-desc-box').forEach((box) => {
+                                box.style.paddingTop = '12px';
+                                box.style.paddingBottom = '12px';
+                                box.style.paddingLeft = '16px';
+                                box.style.paddingRight = '16px';
+                            });
+                            clonedDoc.querySelectorAll('.capture-desc-text').forEach((desc) => {
+                                desc.style.margin = '0px';
+                                desc.style.padding = '0px';
+                                desc.style.lineHeight = '1.45';
+                                desc.style.transform = 'none';
                             });
 
                             clonedDoc.querySelectorAll('.capture-info-box').forEach((box) => {
