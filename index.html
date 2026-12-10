@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#041526">
     <title>What Sea Character Are You? | Belden Bintan Retreat 2026</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -35,13 +36,29 @@
     </script>
 
     <style>
-        /* Base Ocean Atmosphere */
+        /* Base Ocean Atmosphere & Mobile Overscroll Coverage */
+        html {
+            background-color: #041526;
+            min-height: 100%;
+        }
+
         body {
-            background: radial-gradient(circle at 50% 0%, #0c5c7a 0%, #062840 45%, #041526 100%);
+            background-color: #041526;
+            background-image: radial-gradient(circle at 50% 0%, #0c5c7a 0%, #062840 45%, #041526 100%);
             min-height: 100vh;
+            min-height: 100dvh;
             color: #f0f9ff;
             overflow-x: hidden;
             -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Fixed Full-Viewport Ocean Layer to Prevent White Rubber-Band Overscroll */
+        .ocean-backdrop {
+            position: fixed;
+            inset: -20vh 0;
+            background: radial-gradient(circle at 50% 15%, #0c5c7a 0%, #062840 45%, #041526 85%);
+            pointer-events: none;
+            z-index: -1;
         }
 
         /* Subtle Sunbeams from the Ocean Surface */
@@ -215,6 +232,7 @@
 <body class="font-sans antialiased selection:bg-seafoam selection:text-abyss flex flex-col justify-between">
 
     <!-- Ambient Ocean Background Elements -->
+    <div class="ocean-backdrop" aria-hidden="true"></div>
     <div class="light-rays"></div>
     <div id="bubble-container" aria-hidden="true"></div>
 
@@ -450,7 +468,7 @@
                         <p class="text-[11px] uppercase tracking-wider text-treasure font-bold">💞 Most Compatible With</p>
                         <span class="text-base">🐚</span>
                     </div>
-                    <div id="character-compatible-list" class="grid grid-cols-2 gap-2.5">
+                    <div id="character-compatible-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <!-- Mini SVG portraits & names injected via JS -->
                     </div>
                 </div>
@@ -765,7 +783,7 @@
         };
 
         /**
-         * 2. QUIZ QUESTIONS (10 Bintan Retreat, Dinner & Belden Team Scenarios)
+         * 2. QUIZ QUESTIONS (10 Bintan Retreat, Photobooth & Belden Team Scenarios)
          */
         const QUESTIONS = [
             {
@@ -1121,13 +1139,13 @@
                 if (!mate) return '';
                 const displayName = mate.shortName || mate.name;
                 return `
-                    <div class="compatible-item flex items-center gap-2 bg-abyss/55 border border-seafoam/25 rounded-xl px-2.5 py-2">
-                        <div class="w-9 h-9 rounded-full flex-shrink-0 overflow-hidden border-2 border-treasure/70 shadow-sm">
+                    <div class="compatible-item flex items-center gap-3 sm:gap-2 bg-abyss/55 border border-seafoam/25 rounded-xl px-3 sm:px-2.5 py-2.5 sm:py-2">
+                        <div class="w-10 h-10 sm:w-9 sm:h-9 rounded-full flex-shrink-0 overflow-hidden border-2 border-treasure/70 shadow-sm">
                             ${mate.svg}
                         </div>
                         <div class="compatible-text-wrap flex-1 min-w-0 flex flex-col justify-center">
-                            <p class="compatible-name text-xs sm:text-sm font-bold text-white leading-tight whitespace-nowrap">${displayName}</p>
-                            <p class="compatible-sub text-[10px] text-seafoam font-medium leading-tight mt-0.5 whitespace-nowrap">${mate.emoji} Ocean Match</p>
+                            <p class="compatible-name text-sm font-bold text-white leading-tight">${displayName}</p>
+                            <p class="compatible-sub text-xs sm:text-[11px] text-seafoam font-medium leading-tight mt-0.5">${mate.emoji} Ocean Match</p>
                         </div>
                     </div>
                 `;
@@ -1217,6 +1235,11 @@
                                 body.style.marginTop = '0px';
                                 body.style.transform = 'translateY(-3px)';
                             });
+
+                            const compatList = clonedDoc.getElementById('character-compatible-list');
+                            if (compatList) {
+                                compatList.style.gridTemplateColumns = 'repeat(2, minmax(0, 1fr))';
+                            }
 
                             clonedDoc.querySelectorAll('.capture-compat-box').forEach((box) => {
                                 box.style.paddingTop = '8px';
